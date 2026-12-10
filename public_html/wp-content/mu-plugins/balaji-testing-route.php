@@ -204,8 +204,11 @@ add_action(
 		$base_dir = __DIR__ . '/balaji-testing';
 		$base_url = content_url( 'mu-plugins/balaji-testing' );
 
-		$css_path = $base_dir . '/testing.css';
-		$js_path  = $base_dir . '/testing.js';
+		$css_path  = $base_dir . '/testing.css';
+		$js_path   = $base_dir . '/testing.js';
+		$gsap_path = $base_dir . '/vendor/gsap.min.js';
+		$st_path   = $base_dir . '/vendor/ScrollTrigger.min.js';
+		$len_path  = $base_dir . '/vendor/lenis.min.js';
 
 		wp_enqueue_style(
 			'balaji-testing-updates',
@@ -215,9 +218,33 @@ add_action(
 		);
 
 		wp_enqueue_script(
+			'balaji-gsap',
+			$base_url . '/vendor/gsap.min.js',
+			array(),
+			file_exists( $gsap_path ) ? (string) filemtime( $gsap_path ) : '3.12.5',
+			true
+		);
+
+		wp_enqueue_script(
+			'balaji-gsap-scrolltrigger',
+			$base_url . '/vendor/ScrollTrigger.min.js',
+			array( 'balaji-gsap' ),
+			file_exists( $st_path ) ? (string) filemtime( $st_path ) : '3.12.5',
+			true
+		);
+
+		wp_enqueue_script(
+			'balaji-lenis',
+			$base_url . '/vendor/lenis.min.js',
+			array(),
+			file_exists( $len_path ) ? (string) filemtime( $len_path ) : '1.1.18',
+			true
+		);
+
+		wp_enqueue_script(
 			'balaji-testing-updates',
 			$base_url . '/testing.js',
-			array(),
+			array( 'balaji-gsap', 'balaji-gsap-scrolltrigger', 'balaji-lenis' ),
 			file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.0.0',
 			true
 		);

@@ -1398,3 +1398,126 @@
 		font-size: 14px;
 	}
 }
+
+/* 8. Lenis Smooth Scroll & Whole-Site GSAP Parallax */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+	overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+.elementor-1233 {
+	overflow-x: clip;
+}
+
+/* Unified Balaji Heights motif background across all non-hero sections */
+body.page-id-1233,
+body.page-id-1233 .aux-main,
+.elementor-1233,
+.elementor-1222 {
+	background-color: #ffffff !important;
+	background-image: url("../../uploads/2024/05/BG_Pattern-1-scaled.jpg") !important;
+	background-repeat: repeat !important;
+	background-position: center top !important;
+	background-size: 100% auto !important;
+}
+
+.elementor-1233 .elementor-element.elementor-element-7df5fdca,
+.elementor-1233 .elementor-element.elementor-element-c1df7c7,
+.elementor-1233 .elementor-element.elementor-element-9e1b639,
+.elementor-1233 .elementor-element.elementor-element-a5d0c58,
+.elementor-1233 .elementor-element.elementor-element-62a32d1,
+.elementor-1233 .elementor-element.elementor-element-5e6dfae,
+.elementor-1233 .elementor-element.elementor-element-dae6215,
+.elementor-1233 .elementor-element.elementor-element-5e65d7c,
+.elementor-1233 .elementor-element.elementor-element-04924db,
+.bh-possession-band,
+.elementor-1222 .elementor-element.elementor-element-c8691a0 {
+	background-color: #ffffff !important;
+	background-image: url("../../uploads/2024/05/BG_Pattern-1-scaled.jpg") !important;
+	background-repeat: repeat !important;
+	background-position: center top !important;
+	background-size: 100% auto !important;
+}
+
+.bh-oc-band,
+.elementor-1233 .elementor-element.elementor-element-61017a21,
+.elementor-1233 .elementor-element.elementor-element-7970ba8,
+.elementor-1233 .elementor-element.elementor-element-9bef100,
+.elementor-1233 .elementor-element.elementor-element-e82611d,
+.bh-progress-band,
+.elementor-1233 .elementor-element.elementor-element-becb147 {
+	background-color: #f7f1e3 !important;
+	background-image: url("../../uploads/2024/05/BG_Pattern-1-scaled.jpg") !important;
+	background-repeat: repeat !important;
+	background-position: center top !important;
+	background-size: 100% auto !important;
+	background-blend-mode: multiply !important;
+}
+
+@media (max-width: 767px) {
+	body.page-id-1233,
+	body.page-id-1233 .aux-main,
+	.elementor-1233,
+	.elementor-1222,
+	.elementor-1233 .elementor-element.elementor-element-7df5fdca,
+	.elementor-1233 .elementor-element.elementor-element-c1df7c7,
+	.elementor-1233 .elementor-element.elementor-element-9e1b639,
+	.elementor-1233 .elementor-element.elementor-element-a5d0c58,
+	.elementor-1233 .elementor-element.elementor-element-62a32d1,
+	.elementor-1233 .elementor-element.elementor-element-5e6dfae,
+	.elementor-1233 .elementor-element.elementor-element-dae6215,
+	.elementor-1233 .elementor-element.elementor-element-5e65d7c,
+	.elementor-1233 .elementor-element.elementor-element-04924db,
+	.bh-possession-band,
+	.elementor-1222 .elementor-element.elementor-element-c8691a0,
+	.bh-oc-band,
+	.elementor-1233 .elementor-element.elementor-element-61017a21,
+	.elementor-1233 .elementor-element.elementor-element-7970ba8,
+	.elementor-1233 .elementor-element.elementor-element-9bef100,
+	.elementor-1233 .elementor-element.elementor-element-e82611d,
+	.bh-progress-band,
+	.elementor-1233 .elementor-element.elementor-element-becb147 {
+		background-size: 760px auto !important;
+	}
+}
+
+.elementor-1233 .elementor-element.elementor-element-1b05ca9a > .elementor-widget-container {
+	background-image: url("../../uploads/2024/05/Elevation-01-Compress-1.png") !important;
+}
+
+.elementor-1233 .elementor-element.elementor-element-4a251d16 > .elementor-background-overlay {
+	background-image: url("../../uploads/2024/05/FirstFloor_Amenities_01_Compress-1.png") !important;
+}
+
+.bh-parallax-media-wrap {
+	overflow: hidden;
+}
+
+.bh-oc-hero__tower,
+.bh-oc-hero__content,
+.bh-progress-card__media,
+.bh-parallax-target {
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bh-oc-hero__tower,
+	.bh-oc-hero__content,
+	.bh-progress-card__media,
+	.bh-parallax-target {
+		will-change: auto;
+		transform: none !important;
+	}
+}
