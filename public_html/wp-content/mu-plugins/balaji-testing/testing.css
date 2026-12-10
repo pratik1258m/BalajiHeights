@@ -133,7 +133,219 @@
 	box-sizing: border-box;
 }
 
-/* 1. Production Hero Slide 1 CTA Overlay (zero alteration to original images or carousel CSS) */
+/* 1. Updated Hero Slide 1 (OC Application Submitted) */
+.bh-oc-hero-slide {
+	display: flex;
+	height: auto;
+}
+
+.bh-oc-hero-slide__inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	display: flex;
+}
+
+.bh-oc-hero {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: linear-gradient(125deg, #2b0709 0%, #610d12 45%, #1d1538 100%);
+	color: #ffffff;
+	font-family: 'Poppins', 'Rubik', sans-serif;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+.bh-oc-hero--desktop {
+	aspect-ratio: 20 / 9;
+	padding: clamp(24px, 3vw, 56px) clamp(40px, 6vw, 96px);
+}
+
+.bh-oc-hero--mobile {
+	min-height: clamp(540px, 82vh, 760px);
+	height: 100%;
+	align-items: flex-start;
+	padding: 96px 22px 240px;
+}
+
+.bh-oc-hero__bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.bh-oc-hero__tower {
+	position: absolute;
+	right: 2%;
+	bottom: 0;
+	height: 100%;
+	width: 52%;
+	object-fit: cover;
+	object-position: center top;
+	opacity: 0.92;
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__tower {
+	right: 0;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 46%;
+	object-fit: cover;
+	object-position: center 15%;
+	opacity: 0.88;
+}
+
+.bh-oc-hero__scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		90deg,
+		rgba(38, 6, 9, 0.96) 0%,
+		rgba(72, 11, 16, 0.92) 44%,
+		rgba(36, 16, 48, 0.65) 68%,
+		rgba(22, 15, 42, 0.25) 100%
+	);
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__scrim {
+	background: linear-gradient(
+		180deg,
+		rgba(38, 6, 9, 0.96) 0%,
+		rgba(72, 11, 16, 0.92) 56%,
+		rgba(34, 15, 44, 0.62) 78%,
+		rgba(20, 14, 38, 0.18) 100%
+	);
+}
+
+.bh-oc-hero__content {
+	position: relative;
+	z-index: 2;
+	max-width: 660px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: clamp(8px, 0.95vw, 14px);
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__content {
+	max-width: 100%;
+	gap: 11px;
+}
+
+.bh-oc-hero__brand-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+}
+
+.bh-oc-hero__logo-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 14px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.96);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.bh-oc-hero__logo {
+	display: block;
+	height: clamp(24px, 2.3vw, 34px);
+	width: auto !important;
+}
+
+.bh-oc-hero__rera {
+	display: inline-block;
+	padding: 5px 12px;
+	border-radius: 50px;
+	background: rgba(15, 10, 24, 0.62);
+	border: 1px solid rgba(236, 208, 139, 0.48);
+	color: #f4deb0;
+	font-family: 'Rubik', sans-serif;
+	font-size: clamp(10.5px, 0.8vw, 12px);
+	font-weight: 500;
+	letter-spacing: 0.03em;
+}
+
+.bh-oc-hero__status-pill {
+	display: inline-block;
+	margin-top: 2px;
+	padding: 5px 14px;
+	border-radius: 50px;
+	background: linear-gradient(135deg, #f3d794 0%, #cfa44f 100%);
+	color: #2b090b;
+	font-family: 'Rubik', sans-serif;
+	font-size: clamp(10.5px, 0.85vw, 12.5px);
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.bh-oc-hero__title {
+	margin: 0 !important;
+	font-family: 'Rubik', sans-serif !important;
+	font-size: clamp(24px, 2.75vw, 44px) !important;
+	font-weight: 800 !important;
+	line-height: 1.12 !important;
+	letter-spacing: 0.01em;
+	color: #ffffff !important;
+	text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__title {
+	font-size: clamp(24px, 6.6vw, 32px) !important;
+}
+
+.bh-oc-hero__meta {
+	margin: 0 !important;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	font-family: 'Rubik', sans-serif !important;
+	font-size: clamp(13.5px, 1.15vw, 18px) !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	color: var(--bh-gold-bright) !important;
+}
+
+.bh-oc-hero__dot {
+	color: rgba(236, 208, 139, 0.65);
+}
+
+.bh-oc-hero__copy {
+	margin: 0 !important;
+	font-family: 'Poppins', sans-serif !important;
+	font-size: clamp(12.5px, 0.98vw, 15.5px) !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+	color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.bh-oc-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin-top: 4px;
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__actions {
+	width: 100%;
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__actions .bh-hero-cta {
+	flex: 1 1 140px;
+	padding: 11px 16px;
+	font-size: 13px;
+}
+
+/* 1a. Production Hero Image Slide CTA Overlay (for remaining generic slides) */
 .bh-slide-has-cta {
 	position: relative !important;
 	margin: 0;

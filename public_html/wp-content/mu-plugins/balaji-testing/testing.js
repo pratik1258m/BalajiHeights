@@ -7,7 +7,7 @@
 			if (contextLabel) {
 				var msgFields = document.querySelectorAll('#brave_popup_1550 textarea');
 				msgFields.forEach(function (field) {
-					if (!field.value) {
+					if (!field.value || field.value.indexOf('Enquiry: ') === 0) {
 						field.value = 'Enquiry: ' + contextLabel;
 					}
 				});

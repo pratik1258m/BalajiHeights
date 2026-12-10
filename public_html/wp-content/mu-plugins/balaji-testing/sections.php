@@ -94,7 +94,58 @@ function balaji_get_progress_media_items() {
 }
 
 /**
- * 1. Hero Slide Buttons Overlay (positioned per slide to match each artwork cleanly)
+ * 1. Hero Slide 1 (OC Application Submitted) - replaces outdated hero banners on desktop & mobile
+ */
+function balaji_render_oc_hero_slide_html( $variant = 'desktop' ) {
+	$logo_url      = esc_url( content_url( 'uploads/2020/05/Balaji-Heights-Eng-Logo-1536x391.png' ) );
+	$elevation_url = esc_url( content_url( 'uploads/2024/05/Elevation-01-Compress-1.png' ) );
+	$is_mobile     = ( 'mobile' === $variant );
+	$slide_cls     = 'bh-oc-hero bh-oc-hero--' . ( $is_mobile ? 'mobile' : 'desktop' );
+	ob_start();
+	?>
+	<div class="swiper-slide bh-oc-hero-slide" role="group" aria-roledescription="slide" aria-label="1">
+		<figure class="swiper-slide-inner bh-oc-hero-slide__inner">
+			<div class="<?php echo esc_attr( $slide_cls ); ?>">
+				<div class="bh-oc-hero__bg" aria-hidden="true">
+					<img src="<?php echo $elevation_url; ?>" alt="" class="bh-oc-hero__tower" />
+					<div class="bh-oc-hero__scrim"></div>
+				</div>
+				<div class="bh-oc-hero__content">
+					<div class="bh-oc-hero__brand-row">
+						<span class="bh-oc-hero__logo-pill">
+							<img src="<?php echo $logo_url; ?>" alt="Balaji Heights" class="bh-oc-hero__logo" />
+						</span>
+						<span class="bh-oc-hero__rera">MahaRERA: P51800055537</span>
+					</div>
+					<span class="bh-oc-hero__status-pill">OC Application Submitted</span>
+					<h2 class="bh-oc-hero__title">YOUR DREAM HOME IS ALMOST READY.</h2>
+					<p class="bh-oc-hero__meta">
+						<span>Balaji Heights, Borivali East</span>
+						<span class="bh-oc-hero__dot" aria-hidden="true">&bull;</span>
+						<span>Spacious 1 &amp; 2 BHK Residences</span>
+					</p>
+					<p class="bh-oc-hero__copy">
+						Ready-to-move-in homes coming soon.<br />
+						Final opportunities available. Enquire now for pricing and possession updates.
+					</p>
+					<div class="bh-oc-hero__actions">
+						<a href="#brave_open_popup_1550" class="bh-hero-cta bh-hero-cta--primary" data-bh-enquiry="Get Latest Price - Main Banner">
+							Get Latest Price
+						</a>
+						<a href="#brave_open_popup_1550" class="bh-hero-cta bh-hero-cta--outline" data-bh-enquiry="Book a Site Visit - Main Banner">
+							Book a Site Visit
+						</a>
+					</div>
+				</div>
+			</div>
+		</figure>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * 1a. Hero Slide Buttons Overlay (positioned per slide on remaining generic image slides)
  */
 function balaji_render_hero_buttons_overlay_html( $variant = 'desktop', $slide_num = 1 ) {
 	$classes = sprintf(
@@ -130,15 +181,8 @@ function balaji_render_oc_strip_and_modal_html() {
 			<div class="bh-oc-band__copy">
 				<div class="bh-oc-band__top">
 					<span class="bh-oc-band__tag">OC Application Submitted</span>
-					<h2 id="bh-oc-heading" class="bh-oc-band__title">YOUR DREAM HOME IS ALMOST READY.</h2>
+					<h2 id="bh-oc-heading" class="bh-oc-band__title">Occupation Certificate (OC) Update</h2>
 				</div>
-				<p class="bh-oc-band__sub">
-					<span class="bh-oc-band__meta">Balaji Heights, Borivali East</span>
-					<span class="bh-oc-band__meta bh-oc-band__meta--sep">Spacious 1 &amp; 2 BHK Residences</span>
-				</p>
-				<p class="bh-oc-band__text">
-					Ready-to-move-in homes coming soon. Final opportunities available. Enquire now for pricing and possession updates.
-				</p>
 				<p class="bh-oc-band__text">
 					Balaji Heights has applied for the Occupation Certificate (OC). The application is currently under process.
 					We look forward to welcoming you to your dream home soon. For the latest OC and possession updates, please contact our team.
@@ -381,9 +425,8 @@ function balaji_render_contact_channels_html() {
 }
 
 /**
- * Keep ALL production Hero Carousel images untouched, and overlay
- * "Get Latest Price" & "Book a Site Visit" ONLY on Slide 1 so they hide
- * whenever the carousel changes to other slides.
+ * Replace outdated milestone slides (e.g. "RCC SUPERSTRUCTURE", "FULL CC RECEIVED")
+ * with the updated OC Application Submitted Slide 1, while keeping generic brand slides.
  */
 function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $section_id, $variant, $drop_images = array() ) {
 	$section = $xpath->query( '//*[@data-id="' . $section_id . '"]' )->item( 0 );
@@ -391,8 +434,9 @@ function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $sectio
 		return null;
 	}
 
-	// Remove outdated slides (for example the old "FULL CC RECEIVED" banner)
-	// before Swiper starts, so the dots match the remaining slides.
+	$wrapper = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-wrapper ")]', $section )->item( 0 );
+
+	// Remove outdated slides before inserting the updated Slide 1 so pagination matches.
 	if ( ! empty( $drop_images ) ) {
 		$slides = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-slide ")]', $section );
 		$remove = array();
@@ -413,15 +457,36 @@ function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $sectio
 		}
 	}
 
+	// Prepend the updated Point 1 OC Application Submitted hero slide as Slide 1.
+	if ( $wrapper ) {
+		$new_slide = balaji_import_html( $doc, balaji_render_oc_hero_slide_html( $variant ) );
+		if ( $wrapper->firstChild ) {
+			$wrapper->insertBefore( $new_slide, $wrapper->firstChild );
+		} else {
+			$wrapper->appendChild( $new_slide );
+		}
+	}
+
 	$slides_remaining = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-slide ")]', $section );
+	$total_slides     = $slides_remaining ? $slides_remaining->length : 0;
 	$slide_index      = 0;
 	foreach ( $slides_remaining as $slide ) {
 		$slide_index++;
+		if ( $total_slides > 0 ) {
+			$slide->setAttribute( 'aria-label', $slide_index . ' of ' . $total_slides );
+		}
+
+		// Custom Slide 1 already contains its own inline CTA buttons.
+		$slide_cls = (string) $slide->getAttribute( 'class' );
+		if ( false !== strpos( $slide_cls, 'bh-oc-hero-slide' ) ) {
+			continue;
+		}
+
 		$inner = $xpath->query( './/figure[contains(@class, "swiper-slide-inner")]', $slide )->item( 0 );
 		if ( ! $inner ) {
 			continue;
 		}
-		if ( 'mobile' === $variant && $slide_index > 1 ) {
+		if ( 'mobile' === $variant ) {
 			continue;
 		}
 		$cls = (string) $inner->getAttribute( 'class' );
@@ -448,10 +513,22 @@ function balaji_transform_homepage_html( $html ) {
 
 	$xpath = new DOMXPath( $doc );
 
-	// 1. Keep all 4 original production slides intact in desktop (28b88fc8) & mobile (7acf6017) carousels,
-	//    overlaying CTA buttons cleanly onto each desktop slide (and mobile Slide 1).
-	balaji_update_hero_carousel( $doc, $xpath, '28b88fc8', 'desktop' );
-	$hero_mobile = balaji_update_hero_carousel( $doc, $xpath, '7acf6017', 'mobile' );
+	// 1. Replace outdated milestone hero slides with the updated OC Application Submitted Slide 1,
+	//    while dropping "RCC SUPERSTRUCTURE" and "FULL CC RECEIVED" slides.
+	balaji_update_hero_carousel(
+		$doc,
+		$xpath,
+		'28b88fc8',
+		'desktop',
+		array( 'WhatsApp-Image-2025-11-21-at-1.31.33-PM', 'Web-Slider-04' )
+	);
+	$hero_mobile = balaji_update_hero_carousel(
+		$doc,
+		$xpath,
+		'7acf6017',
+		'mobile',
+		array( 'WhatsApp-Image-2025-11-21-at-1.31.17-PM' )
+	);
 
 	// Insert OC Update Strip + Modal right after the mobile hero section.
 	$anchor_after_hero = $hero_mobile ? $hero_mobile : $xpath->query( '//*[@data-id="28b88fc8"]' )->item( 0 );

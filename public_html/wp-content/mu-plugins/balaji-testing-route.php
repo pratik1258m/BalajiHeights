@@ -127,6 +127,71 @@ add_action(
 );
 
 /**
+ * Replace outdated SEO/social share metadata ("Shree Uma Heights" description and
+ * old "RCC SUPERSTRUCTURE" og:image) when rendering updates.
+ */
+function balaji_get_updated_meta_desc() {
+	return 'Balaji Heights, Borivali East — Spacious 1 & 2 BHK residences. OC application submitted; ready-to-move-in homes coming soon. Enquire now for pricing and possession updates.';
+}
+
+function balaji_get_updated_share_image_url() {
+	return content_url( 'uploads/2024/05/Elevation-01-Compress-1.png' );
+}
+
+add_filter(
+	'wpseo_metadesc',
+	function ( $desc ) {
+		return balaji_should_render_updates() ? balaji_get_updated_meta_desc() : $desc;
+	},
+	99
+);
+
+add_filter(
+	'wpseo_opengraph_desc',
+	function ( $desc ) {
+		return balaji_should_render_updates() ? balaji_get_updated_meta_desc() : $desc;
+	},
+	99
+);
+
+add_filter(
+	'wpseo_opengraph_image',
+	function ( $image_url ) {
+		return balaji_should_render_updates() ? balaji_get_updated_share_image_url() : $image_url;
+	},
+	99
+);
+
+add_filter(
+	'wpseo_schema_graph',
+	function ( $graph ) {
+		if ( ! balaji_should_render_updates() || ! is_array( $graph ) ) {
+			return $graph;
+		}
+
+		$new_desc = balaji_get_updated_meta_desc();
+		$new_img  = balaji_get_updated_share_image_url();
+
+		foreach ( $graph as &$piece ) {
+			if ( ! is_array( $piece ) || empty( $piece['@type'] ) ) {
+				continue;
+			}
+			if ( 'WebPage' === $piece['@type'] ) {
+				$piece['description']  = $new_desc;
+				$piece['thumbnailUrl'] = $new_img;
+			} elseif ( 'ImageObject' === $piece['@type'] && isset( $piece['@id'] ) && false !== strpos( (string) $piece['@id'], '#primaryimage' ) ) {
+				$piece['url']        = $new_img;
+				$piece['contentUrl'] = $new_img;
+			}
+		}
+		unset( $piece );
+
+		return $graph;
+	},
+	99
+);
+
+/**
  * Enqueue dedicated styles and scripts for the updated sections.
  */
 add_action(
