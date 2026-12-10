@@ -1,0 +1,106 @@
+
+.depicter-revert .depicter-3-element-8{
+	background-color:#C8910E;
+	border-radius:5px 5px 5px 5px;
+}
+.depicter-revert .depicter-3-element-8:not(.depicter-hover-off){
+	transition:all ease 0.5s;
+}
+.depicter-revert .depicter-3-element-8:not(.depicter-hover-off):hover {
+	background-color:#FFCE1F;
+}
+.depicter-3-element-8 .depicter-symbol-container{
+	fill:#FFFFFF;
+	transition:all ease 0.5s;
+}
+.depicter-3-element-8:hover .depicter-symbol-container{
+	fill:#000000;
+}
+.depicter-revert .depicter-3-element-9{
+	background-color:#C8910E;
+	border-radius:5px 5px 5px 5px;
+}
+.depicter-revert .depicter-3-element-9:not(.depicter-hover-off){
+	transition:all ease 0.5s;
+}
+.depicter-revert .depicter-3-element-9:not(.depicter-hover-off):hover {
+	background-color:#FFCE1F;
+}
+.depicter-3-element-9 .depicter-symbol-container{
+	fill:#FFFFFF;
+	transition:all ease 0.5s;
+}
+.depicter-3-element-9:hover .depicter-symbol-container{
+	fill:#000000;
+}
+.depicter-revert .depicter-3-section-1 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-28 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-46 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-49 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+
+/***** Tablet *****/
+@media screen and (max-width: 1024px){
+
+.depicter-revert .depicter-3-element-8{
+	background-color:#2361FF;
+}
+.depicter-3-element-8 .depicter-symbol-container{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-3-element-9{
+	background-color:#2361FF;
+}
+.depicter-3-element-9 .depicter-symbol-container{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-1 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-28 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-46 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-49 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+
+}
+/***** Mobile *****/
+@media screen and (max-width: 767px){
+
+.depicter-revert .depicter-3-element-8{
+	background-color:#2361FF;
+}
+.depicter-3-element-8 .depicter-symbol-container{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-3-element-9{
+	background-color:#2361FF;
+}
+.depicter-3-element-9 .depicter-symbol-container{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-1 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-28 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-46 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-3-section-49 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+
+}

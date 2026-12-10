@@ -1,0 +1,106 @@
+
+.depicter-revert .depicter-12-element-8{
+	background-color:#C8910E;
+	border-radius:5px 5px 5px 5px;
+}
+.depicter-revert .depicter-12-element-8:not(.depicter-hover-off){
+	transition:all ease 0.5s;
+}
+.depicter-revert .depicter-12-element-8:not(.depicter-hover-off):hover {
+	background-color:#FFCE1F;
+}
+.depicter-12-element-8 .depicter-arrow-icon{
+	fill:#FFFFFF;
+	transition:all ease 0.5s;
+}
+.depicter-12-element-8:not(.depicter-hover-off):hover .depicter-arrow-icon{
+	fill:#000000;
+}
+.depicter-revert .depicter-12-element-9{
+	background-color:#C8910E;
+	border-radius:5px 5px 5px 5px;
+}
+.depicter-revert .depicter-12-element-9:not(.depicter-hover-off){
+	transition:all ease 0.5s;
+}
+.depicter-revert .depicter-12-element-9:not(.depicter-hover-off):hover {
+	background-color:#FFCE1F;
+}
+.depicter-12-element-9 .depicter-arrow-icon{
+	fill:#FFFFFF;
+	transition:all ease 0.5s;
+}
+.depicter-12-element-9:not(.depicter-hover-off):hover .depicter-arrow-icon{
+	fill:#000000;
+}
+.depicter-revert .depicter-12-section-1 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-28 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-46 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-50 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+
+/***** Tablet *****/
+@media screen and (max-width: 1024px){
+
+.depicter-revert .depicter-12-element-8{
+	background-color:#2361FF;
+}
+.depicter-12-element-8 .depicter-arrow-icon{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-12-element-9{
+	background-color:#2361FF;
+}
+.depicter-12-element-9 .depicter-arrow-icon{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-1 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-28 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-46 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-50 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+
+}
+/***** Mobile *****/
+@media screen and (max-width: 767px){
+
+.depicter-revert .depicter-12-element-8{
+	background-color:#C8910E;
+}
+.depicter-12-element-8 .depicter-arrow-icon{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-12-element-9{
+	background-color:#C8910E;
+}
+.depicter-12-element-9 .depicter-arrow-icon{
+	fill:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-1 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-28 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-46 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+.depicter-revert .depicter-12-section-50 .depicter-section-background{
+	background-color:#FFFFFF;
+}
+
+}
