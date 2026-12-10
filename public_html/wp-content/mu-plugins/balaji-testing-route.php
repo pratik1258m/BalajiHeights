@@ -1,0 +1,200 @@
+<?php
+/**
+ * Balaji Heights - Testing Route & Codebase Updates
+ *
+ * Routes /testing (and /testing/) to the updated homepage preview without
+ * modifying the live homepage (/) or requiring database edits.
+ * To promote these updates to the homepage later, set
+ * BALAJI_APPLY_UPDATES_TO_HOME to true.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+if ( ! defined( 'BALAJI_HOME_PAGE_ID' ) ) {
+	define( 'BALAJI_HOME_PAGE_ID', 1233 );
+}
+
+if ( ! defined( 'BALAJI_TESTING_SLUG' ) ) {
+	define( 'BALAJI_TESTING_SLUG', 'testing' );
+}
+
+if ( ! defined( 'BALAJI_APPLY_UPDATES_TO_HOME' ) ) {
+	define( 'BALAJI_APPLY_UPDATES_TO_HOME', false );
+}
+
+/**
+ * Determine whether the current HTTP request targets the /testing/ route.
+ */
+function balaji_is_testing_route() {
+	static $is_testing = null;
+	if ( null !== $is_testing ) {
+		return $is_testing;
+	}
+
+	if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+		$is_testing = false;
+		return false;
+	}
+
+	$req_uri  = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : '';
+	$req_path = (string) parse_url( $req_uri, PHP_URL_PATH );
+
+	$home_path = (string) parse_url( home_url( '/' ), PHP_URL_PATH );
+	$home_path = '/' . trim( $home_path, '/' );
+	if ( '/' !== $home_path && 0 === strpos( $req_path, $home_path ) ) {
+		$req_path = substr( $req_path, strlen( $home_path ) );
+	}
+
+	$normalized = trim( $req_path, '/' );
+	$is_testing = ( BALAJI_TESTING_SLUG === strtolower( $normalized ) );
+	return $is_testing;
+}
+
+/**
+ * Determine whether the PDF updates should render for the current request.
+ */
+function balaji_should_render_updates() {
+	if ( balaji_is_testing_route() ) {
+		return true;
+	}
+	if ( BALAJI_APPLY_UPDATES_TO_HOME && is_front_page() ) {
+		return true;
+	}
+	return false;
+}
+
+/**
+ * Route /testing/ to the main page cleanly with HTTP 200 and no caching.
+ */
+add_filter(
+	'request',
+	function ( $query_vars ) {
+		if ( ! balaji_is_testing_route() ) {
+			return $query_vars;
+		}
+
+		if ( ! defined( 'DONOTCACHEPAGE' ) ) {
+			define( 'DONOTCACHEPAGE', true );
+		}
+
+		return array(
+			'page_id' => BALAJI_HOME_PAGE_ID,
+		);
+	},
+	99
+);
+
+/**
+ * Prevent WordPress from canonical-redirecting /testing/ back to /.
+ */
+add_filter(
+	'redirect_canonical',
+	function ( $redirect_url ) {
+		if ( balaji_is_testing_route() ) {
+			return false;
+		}
+		return $redirect_url;
+	},
+	10
+);
+
+/**
+ * Send no-cache and noindex headers on the /testing/ route.
+ */
+add_action(
+	'send_headers',
+	function () {
+		if ( ! balaji_is_testing_route() ) {
+			return;
+		}
+		status_header( 200 );
+		nocache_headers();
+		header( 'X-LiteSpeed-Cache-Control: no-cache' );
+		header( 'X-Robots-Tag: noindex, nofollow' );
+	}
+);
+
+add_action(
+	'wp_head',
+	function () {
+		if ( balaji_is_testing_route() ) {
+			echo "<meta name=\"robots\" content=\"noindex, nofollow\" />\n";
+		}
+	},
+	1
+);
+
+/**
+ * Enqueue dedicated styles and scripts for the updated sections.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! balaji_should_render_updates() ) {
+			return;
+		}
+
+		$base_dir = __DIR__ . '/balaji-testing';
+		$base_url = content_url( 'mu-plugins/balaji-testing' );
+
+		$css_path = $base_dir . '/testing.css';
+		$js_path  = $base_dir . '/testing.js';
+
+		wp_enqueue_style(
+			'balaji-testing-updates',
+			$base_url . '/testing.css',
+			array(),
+			file_exists( $css_path ) ? (string) filemtime( $css_path ) : '1.0.0'
+		);
+
+		wp_enqueue_script(
+			'balaji-testing-updates',
+			$base_url . '/testing.js',
+			array(),
+			file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.0.0',
+			true
+		);
+	},
+	99
+);
+
+/**
+ * Apply all content and DOM updates to page 1233 when on /testing/ (or promoted).
+ */
+add_filter(
+	'the_content',
+	function ( $content ) {
+		if ( ! balaji_should_render_updates() ) {
+			return $content;
+		}
+
+		if ( ! in_the_loop() || ! is_main_query() || (int) get_the_ID() !== BALAJI_HOME_PAGE_ID ) {
+			return $content;
+		}
+
+		require_once __DIR__ . '/balaji-testing/sections.php';
+
+		$updated = balaji_transform_homepage_html( $content );
+
+		// When running on a local host (e.g. localhost:8088), rewrite production upload URLs
+		// so media loads directly from the local wp-content directory.
+		$home_host = (string) parse_url( home_url( '/' ), PHP_URL_HOST );
+		if ( $home_host && 'balajiheights.in' !== strtolower( $home_host ) && false === strpos( strtolower( $home_host ), 'balajiheights.in' ) ) {
+			$local_content = rtrim( content_url( '/' ), '/' ) . '/';
+			$updated       = str_replace(
+				array(
+					'https://balajiheights.in/wp-content/',
+					'http://balajiheights.in/wp-content/',
+					'https://balajiheights.in//wp-content/',
+				),
+				$local_content,
+				$updated
+			);
+		}
+
+		return $updated;
+	},
+	999
+);

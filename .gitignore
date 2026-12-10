@@ -1,0 +1,21 @@
+# WordPress credentials, database backups, and local dev environment
+public_html/wp-config.php
+database/
+*.sql
+*.sql.gz
+.local-dev/
+
+# Tooling and OS files
+.freebuff/
+.cloud-attachments/
+.DS_Store
+
+# WordPress runtime caches, logs, and upgrade temp directories
+error_log
+public_html/.htaccess.bk
+public_html/wp-content/litespeed/
+public_html/wp-content/upgrade/
+public_html/wp-content/upgrade-temp-backup/
+public_html/wp-content/uploads/really-simple-ssl/
+public_html/wp-content/uploads/wpforms/cache/
+*.log
