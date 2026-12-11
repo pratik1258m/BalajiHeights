@@ -177,9 +177,7 @@
 		document.querySelectorAll(
 			'#amenities .elementor-widget-image .elementor-widget-container, ' +
 			'#connectivity .elementor-widget-image .elementor-widget-container, ' +
-			'#plans .elementor-widget-image .elementor-widget-container, ' +
-			'[data-id="28b88fc8"] .swiper-slide:not(.bh-oc-hero-slide):not(.bh-hero-plain-slide) .swiper-slide-inner, ' +
-			'[data-id="7acf6017"] .swiper-slide:not(.bh-oc-hero-slide):not(.bh-hero-plain-slide) .swiper-slide-inner'
+			'#plans .elementor-widget-image .elementor-widget-container'
 		).forEach(function (wrap) {
 			wrap.classList.add('bh-parallax-media-wrap');
 		});
@@ -187,16 +185,6 @@
 		var mm = window.gsap.matchMedia();
 
 		mm.add('(min-width: 768px)', function () {
-			// Generic hero image slides
-			scrubParallax(
-				'[data-id="28b88fc8"] .swiper-slide:not(.bh-hero-plain-slide) .swiper-slide-image',
-				{ yPercent: -4, scale: 1.08 },
-				{ yPercent: 10, scale: 1.08 },
-				'[data-id="28b88fc8"]',
-				'top top',
-				'bottom top'
-			);
-
 			// OC status strip
 			scrubParallax('.bh-oc-band__copy', { y: 18 }, { y: -14 }, '#oc-status');
 			scrubParallax('.bh-oc-band__action', { y: 26 }, { y: -18 }, '#oc-status');
@@ -276,7 +264,6 @@
 
 		mm.add('(max-width: 767px)', function () {
 			// Lighter image-only vertical parallax on mobile to preserve narrow layout alignment
-			scrubParallax('[data-id="7acf6017"] .swiper-slide:not(.bh-hero-plain-slide) .swiper-slide-image', { yPercent: -3, scale: 1.05 }, { yPercent: 6, scale: 1.05 }, '[data-id="7acf6017"]', 'top top', 'bottom top');
 			scrubParallax('#amenities .elementor-widget-image img', { yPercent: -4, scale: 1.06 }, { yPercent: 4, scale: 1.06 }, '#amenities');
 			scrubParallax('#plans .elementor-widget-image img', { yPercent: -4, scale: 1.06 }, { yPercent: 4, scale: 1.06 }, '#plans');
 			scrubParallax('#project-progress .bh-progress-card__media', { yPercent: -5, scale: 1.08 }, { yPercent: 5, scale: 1.08 }, '#project-progress');

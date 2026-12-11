@@ -357,7 +357,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: clamp(9px, 0.9vw, 14px);
+	gap: clamp(8px, 0.72vw, 12px);
 	pointer-events: none;
 }
 
@@ -371,47 +371,59 @@
 
 .bh-hero-btn-overlay--desktop {
 	left: 8%;
-	top: 73.5%;
+	top: 79%;
+	transform: none;
+	justify-content: flex-start;
+	flex-wrap: nowrap;
+}
+
+/* Per-slide placements tailored to each of the 4 desktop hero banners */
+/* WhatsApp-Image-2025-11-21-at-1.31.33-PM ("RCC Superstructure & Plaster Finished") */
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-1 {
+	left: 7.6%;
+	top: 80.5%;
 	transform: none;
 	justify-content: flex-start;
 }
 
-/* Per-slide placements tailored to each of the 4 desktop hero banners */
-.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-1 {
-	left: 7.2%;
-	top: 77%;
-}
-
-.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 {
-	left: 5%;
-	top: 79.5%;
-}
-
-.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 .bh-hero-cta--outline {
-	background: rgba(18, 16, 15, 0.72);
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-1 .bh-hero-cta--outline {
+	background: rgba(24, 19, 72, 0.72);
 	border-color: rgba(236, 208, 139, 0.9);
 }
 
+/* Rev-Web-Slider-02 ("A Lifestyle That's Rare To Come") */
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 {
+	left: 4.5%;
+	top: 80%;
+	transform: none;
+	justify-content: flex-start;
+}
+
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 .bh-hero-cta--outline {
+	background: rgba(18, 16, 15, 0.75);
+	border-color: rgba(236, 208, 139, 0.9);
+}
+
+/* Web-Slider-03 ("Perfect Home For All Generations") */
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-3 {
-	left: 76.5%;
-	top: 76%;
+	left: 74.9%;
+	top: 77.5%;
 	transform: translateX(-50%);
 	justify-content: center;
-	flex-wrap: nowrap;
 }
 
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-3 .bh-hero-cta--outline,
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-4 .bh-hero-cta--outline {
-	background: rgba(68, 8, 12, 0.65);
-	border-color: rgba(236, 208, 139, 0.9);
+	background: rgba(68, 8, 12, 0.72);
+	border-color: rgba(236, 208, 139, 0.92);
 }
 
+/* Web-Slider-04 ("Full CC Received / 10th Slab Completed") */
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-4 {
 	left: 71.5%;
-	top: 78.5%;
+	top: 79.5%;
 	transform: translateX(-50%);
 	justify-content: center;
-	flex-wrap: nowrap;
 }
 
 .swiper-slide .bh-hero-btn-overlay {
@@ -419,7 +431,7 @@
 	transition: opacity 0.2s ease;
 }
 
-.swiper-slide:not(.swiper-slide-active) .bh-hero-btn-overlay {
+.swiper-slide:not(.swiper-slide-active):not(.swiper-slide-duplicate-active) .bh-hero-btn-overlay {
 	opacity: 0;
 	pointer-events: none;
 }
@@ -436,10 +448,10 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: clamp(9px, 0.8vw, 13px) clamp(16px, 1.5vw, 26px);
+	padding: clamp(8px, 0.65vw, 11px) clamp(15px, 1.3vw, 22px);
 	border-radius: 50px;
 	font-family: 'Rubik', 'Poppins', sans-serif;
-	font-size: clamp(12px, 0.95vw, 15.5px);
+	font-size: clamp(11.5px, 0.85vw, 14px);
 	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none !important;

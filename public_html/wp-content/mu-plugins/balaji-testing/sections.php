@@ -572,6 +572,8 @@ function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $sectio
 			$overlay_pos = 4;
 		} elseif ( false !== stripos( $img_src, 'Web-Slider-03' ) ) {
 			$overlay_pos = 3;
+		} elseif ( false !== stripos( $img_src, 'WhatsApp-Image-2025-11-21-at-1.31.33-PM' ) ) {
+			$overlay_pos = 1;
 		} else {
 			$generic_overlay_n++;
 			$overlay_pos = $generic_overlay_n;
@@ -602,8 +604,8 @@ function balaji_transform_homepage_html( $html ) {
 	$xpath = new DOMXPath( $doc );
 
 	// 1. Display the red "FULL CC RECEIVED" banner (Web-Slider-04) 1st on desktop with CTA buttons,
-	//    remove the custom "OC Application Submitted" hero slide, and keep the RCC Superstructure
-	//    banner (WhatsApp-Image-2025-11-21-at-1.31.33-PM) as a plain slide without CTA overlays.
+	//    remove the custom "OC Application Submitted" hero slide, and add properly positioned
+	//    CTA buttons on all 4 desktop hero banners (including WhatsApp-Image-2025-11-21-at-1.31.33-PM).
 	balaji_update_hero_carousel(
 		$doc,
 		$xpath,
@@ -613,7 +615,7 @@ function balaji_transform_homepage_html( $html ) {
 		'Web-Slider-04',
 		content_url( 'uploads/2024/12/Web-Slider-04-scaled.jpg' ),
 		true,
-		array( 'WhatsApp-Image-2025-11-21-at-1.31.33-PM' )
+		array()
 	);
 	$hero_mobile = balaji_update_hero_carousel(
 		$doc,
