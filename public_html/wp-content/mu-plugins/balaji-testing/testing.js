@@ -175,7 +175,6 @@
 
 		// Image containers clip cleanly during image-only yPercent parallax
 		document.querySelectorAll(
-			'#amenities .elementor-widget-image .elementor-widget-container, ' +
 			'#connectivity .elementor-widget-image .elementor-widget-container, ' +
 			'#plans .elementor-widget-image .elementor-widget-container'
 		).forEach(function (wrap) {
@@ -197,8 +196,7 @@
 			scrubParallax('[data-id="2ddfc222"] > .e-con-inner', { y: 22 }, { y: -16 }, '#configuration');
 			scrubParallax('.bh-config-highlight', { y: 32 }, { y: -22 }, '.bh-config-highlight');
 
-			// Amenities map & split floor carousels (Ground, First, Terrace, Refuge)
-			scrubParallax('#amenities .elementor-widget-image img', { yPercent: -6, scale: 1.08 }, { yPercent: 6, scale: 1.08 }, '#amenities');
+			// Amenities split floor carousels (keep rooftop map unscaled so edge labels never clip)
 			['9e1b639', 'a5d0c58', '62a32d1', '5e6dfae'].forEach(function (secId) {
 				var secSel = '[data-id="' + secId + '"]';
 				scrubParallax(secSel + ' .ekit-heading', { y: 28 }, { y: -24 }, secSel);
@@ -264,14 +262,24 @@
 
 		mm.add('(max-width: 767px)', function () {
 			// Lighter image-only vertical parallax on mobile to preserve narrow layout alignment
-			scrubParallax('#amenities .elementor-widget-image img', { yPercent: -4, scale: 1.06 }, { yPercent: 4, scale: 1.06 }, '#amenities');
 			scrubParallax('#plans .elementor-widget-image img', { yPercent: -4, scale: 1.06 }, { yPercent: 4, scale: 1.06 }, '#plans');
 			scrubParallax('#project-progress .bh-progress-card__media', { yPercent: -5, scale: 1.08 }, { yPercent: 5, scale: 1.08 }, '#project-progress');
 			scrubParallax('.bh-possession-box', { y: 16 }, { y: -10 }, '#possession-assistance');
 		});
 
-		window.addEventListener('load', function () {
+		function syncCarouselsAndScroll() {
+			document.querySelectorAll('[data-id="28b88fc8"] .swiper, [data-id="7acf6017"] .swiper, #amenities .swiper').forEach(function (swEl) {
+				if (swEl && swEl.swiper && typeof swEl.swiper.update === 'function') {
+					swEl.swiper.update();
+				}
+			});
 			window.ScrollTrigger.refresh();
+		}
+
+		window.addEventListener('load', syncCarouselsAndScroll);
+		window.addEventListener('resize', function () {
+			clearTimeout(window.__bhResizeTimer);
+			window.__bhResizeTimer = setTimeout(syncCarouselsAndScroll, 180);
 		});
 	}
 

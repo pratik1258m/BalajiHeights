@@ -27,9 +27,18 @@
 
 /* Keep anchor targets clear of the sticky site header */
 #oc-status,
+#overview,
+#configuration,
+#amenities,
+#connectivity,
+#team,
+#our-team,
+#plans,
 #project-progress,
-#possession-assistance {
-	scroll-margin-top: 100px;
+#location,
+#possession-assistance,
+#contact {
+	scroll-margin-top: 96px;
 }
 
 /* Buttons */
@@ -346,9 +355,46 @@
 }
 
 /* 1a. Production Hero Image Slide CTA Overlay (for remaining generic slides) */
-.bh-slide-has-cta {
+.bh-slide-has-cta,
+.bh-rera-host {
 	position: relative !important;
 	margin: 0;
+}
+
+.bh-rera-replace {
+	position: absolute;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 4px;
+	box-sizing: border-box;
+	font-family: 'Poppins', 'Rubik', sans-serif;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	color: #6b0d0d;
+	white-space: nowrap;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.bh-rera-replace--desktop {
+	left: 11.25%;
+	top: 66.65%;
+	width: 26.15%;
+	height: 6.1%;
+	background: linear-gradient(90deg, #cd9a59 0%, #dea963 50%, #dec068 100%);
+	font-size: clamp(6.5px, 0.92vw, 15px);
+}
+
+.bh-rera-replace--mobile {
+	left: 22.8%;
+	top: 26%;
+	width: 56.6%;
+	height: 2.95%;
+	background: linear-gradient(90deg, #d3975b 0%, #dbac66 50%, #e6bb6c 100%);
+	font-size: clamp(7px, 2.25vw, 15px);
 }
 
 .bh-hero-btn-overlay {
@@ -1186,7 +1232,8 @@
 	}
 
 	.bh-progress-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
 	}
 
 	/* The banner image has no room for the buttons at this width, so they move
@@ -1217,11 +1264,13 @@
 	}
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
 	.bh-progress-grid {
 		grid-template-columns: 1fr;
 	}
+}
 
+@media (max-width: 600px) {
 	.bh-ekit-title {
 		font-size: 26px !important;
 	}
@@ -1531,5 +1580,191 @@ body.page-id-1233 .aux-main,
 	.bh-parallax-target {
 		will-change: auto;
 		transform: none !important;
+	}
+}
+
+/* 9. Cross-Device Responsiveness Fixes (Header, Tablet Hero, Carousels, Contact, Footer & Corner Widgets) */
+
+/* Header: keep logo + menu/hamburger single-row across all tablet & laptop widths */
+@media (min-width: 768px) {
+	.elementor-1204 .elementor-element.elementor-element-a109a3b {
+		--justify-content: space-between;
+		--gap: 0px 16px;
+		flex-wrap: nowrap !important;
+		padding-left: 24px !important;
+		padding-right: 24px !important;
+	}
+
+	.elementor-1204 .elementor-element.elementor-element-e24dc27 {
+		--width: auto !important;
+		width: auto !important;
+		flex: 0 0 auto !important;
+		max-width: 165px;
+	}
+
+	.elementor-1204 .elementor-element.elementor-element-2bb5b2d {
+		--width: auto !important;
+		width: auto !important;
+		flex: 1 1 auto !important;
+		--align-items: flex-end;
+		align-items: flex-end;
+	}
+
+	/* Show the full-width landscape hero carousel cleanly on tablets (768px-1024px) as well as desktop */
+	.elementor-1233 .elementor-element.elementor-element-28b88fc8 {
+		display: block !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-7acf6017 {
+		display: none !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	.elementor-1233 .elementor-element.elementor-element-28b88fc8 {
+		margin-top: 82px;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-1b05ca9a {
+		--spacer-size: 460px;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-1b05ca9a > .elementor-widget-container {
+		margin: 0 -24px 0 0;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-5543c550 > .elementor-element-populated {
+		margin: 36px 0;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-5ff57d1 > .elementor-element-populated {
+		margin: 0 20px !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+	.elementor-1204 .elementor-element.elementor-element-e24dc27 {
+		max-width: 128px;
+	}
+
+	.elementor-1204 .elementor-element.elementor-element-0708c1c .aux-menu-depth-0 > .aux-item-content {
+		font-size: 13px !important;
+		padding-left: 9px !important;
+		padding-right: 9px !important;
+		white-space: nowrap !important;
+	}
+
+	/* Keep footer action pills single-line & social icons centered in one row on tablets */
+	.elementor-1222 .elementor-element.elementor-element-7f33482 .elementor-button,
+	.elementor-1222 .elementor-element.elementor-element-9f89192 .elementor-button {
+		white-space: nowrap !important;
+		font-size: 13.5px !important;
+		padding: 12px 16px !important;
+	}
+
+	.elementor-1222 .elementor-element.elementor-element-9248034 {
+		--grid-column-gap: 8px !important;
+	}
+
+	.elementor-1222 .elementor-element.elementor-element-9248034 .elementor-social-icons-wrapper {
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		justify-content: center !important;
+		gap: 8px !important;
+	}
+
+	.elementor-1222 .elementor-element.elementor-element-9248034 .elementor-grid-item {
+		width: auto !important;
+		margin: 0 !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+	.elementor-1222 .elementor-element.elementor-element-7f33482 .elementor-button,
+	.elementor-1222 .elementor-element.elementor-element-9f89192 .elementor-button {
+		font-size: 12px !important;
+		padding: 10px 11px !important;
+	}
+}
+
+/* Prevent horizontal slide slivers & align Team cards uniformly */
+.elementor-1233 .elementor-widget-image-carousel .elementor-image-carousel-wrapper.swiper,
+.elementor-1233 .elementor-element.elementor-element-6ec6138 .elementor-image-carousel-wrapper.swiper {
+	overflow: hidden !important;
+}
+
+.elementor-1233 .elementor-element.elementor-element-5e65d7c .elementor-column > .elementor-widget-wrap {
+	justify-content: flex-start !important;
+}
+
+/* Crisp white contact links over dark photo background */
+.elementor-1233 .elementor-element.elementor-element-49af0ad7 a,
+.elementor-1233 .elementor-element.elementor-element-603bc6b a,
+.elementor-1233 .elementor-element.elementor-element-40eee0b a {
+	color: #ffffff !important;
+}
+
+/* Keep footer bottom row clear of fixed WhatsApp & scroll-to-top corner buttons */
+.elementor-1222 .elementor-element.elementor-element-c8691a0 {
+	padding-bottom: 76px !important;
+}
+
+@media (max-width: 767px) {
+	#oc-status,
+	#overview,
+	#configuration,
+	#amenities,
+	#connectivity,
+	#team,
+	#our-team,
+	#plans,
+	#project-progress,
+	#location,
+	#possession-assistance,
+	#contact {
+		scroll-margin-top: 74px;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-7acf6017 {
+		margin-top: 60px !important;
+		margin-bottom: 0 !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-7acf6017 > .elementor-container {
+		min-height: 0 !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-4a251d16 {
+		padding: 36px 18px 48px !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-2b9c4899 > .elementor-element-populated {
+		margin-top: 28px !important;
+		padding: 28px 22px 24px !important;
+	}
+
+	.aux-goto-top-btn {
+		right: 12px !important;
+		bottom: 14px !important;
+	}
+
+	.aux-goto-top-btn .aux-arrow-nav.aux-outline {
+		width: 34px !important;
+		height: 34px !important;
+	}
+
+	.ht-ctc-chat {
+		left: 12px !important;
+		bottom: 14px !important;
+	}
+}
+
+@media (max-width: 600px) {
+	.elementor-1233 .ekit-heading--subtitle,
+	.bh-ekit-sub {
+		font-size: 13px !important;
+		letter-spacing: 0.045em !important;
+		padding: 0 12px;
+		box-sizing: border-box;
 	}
 }

@@ -184,6 +184,14 @@ function balaji_render_hero_buttons_overlay_html( $variant = 'desktop', $slide_n
 }
 
 /**
+ * 1a-bis. Replacement gold banner covering the outdated RERA date text on WhatsApp hero creatives.
+ */
+function balaji_render_rera_replacement_badge_html( $variant = 'desktop' ) {
+	$cls = sprintf( 'bh-rera-replace bh-rera-replace--%s', esc_attr( $variant ) );
+	return '<span class="' . $cls . '">OC Application Submitted &bull; Enquire Now</span>';
+}
+
+/**
  * 1b. Short OC Update Strip right below the hero banner (#oc-status)
  */
 function balaji_render_oc_strip_and_modal_html() {
@@ -552,13 +560,25 @@ function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $sectio
 			$slide->setAttribute( 'aria-label', $slide_index . ' of ' . $total_slides );
 		}
 
+		$inner   = $xpath->query( './/figure[contains(@class, "swiper-slide-inner")]', $slide )->item( 0 );
+		$img     = $xpath->query( './/img[contains(@class, "swiper-slide-image")]', $slide )->item( 0 );
+		$img_src = $img ? (string) $img->getAttribute( 'src' ) : '';
+
+		// Replace the baked-in RERA date strip with current dateless OC status copy.
+		if ( $inner && ( false !== stripos( $img_src, 'WhatsApp-Image-2025-11-21-at-1.31.33-PM' ) || false !== stripos( $img_src, 'WhatsApp-Image-2025-11-21-at-1.31.17-PM' ) ) ) {
+			$inner_cls = (string) $inner->getAttribute( 'class' );
+			if ( false === strpos( $inner_cls, 'bh-rera-host' ) ) {
+				$inner->setAttribute( 'class', trim( $inner_cls . ' bh-rera-host' ) );
+			}
+			$inner->appendChild( balaji_import_html( $doc, balaji_render_rera_replacement_badge_html( $variant ) ) );
+		}
+
 		// Plain slides and the custom OC hero slide do not receive overlay buttons.
 		$slide_cls = (string) $slide->getAttribute( 'class' );
 		if ( false !== strpos( $slide_cls, 'bh-oc-hero-slide' ) || false !== strpos( $slide_cls, 'bh-hero-plain-slide' ) ) {
 			continue;
 		}
 
-		$inner = $xpath->query( './/figure[contains(@class, "swiper-slide-inner")]', $slide )->item( 0 );
 		if ( ! $inner ) {
 			continue;
 		}
@@ -566,8 +586,6 @@ function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $sectio
 			continue;
 		}
 
-		$img     = $xpath->query( './/img[contains(@class, "swiper-slide-image")]', $slide )->item( 0 );
-		$img_src = $img ? (string) $img->getAttribute( 'src' ) : '';
 		if ( false !== stripos( $img_src, 'Web-Slider-04' ) ) {
 			$overlay_pos = 4;
 		} elseif ( false !== stripos( $img_src, 'Web-Slider-03' ) ) {
