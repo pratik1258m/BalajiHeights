@@ -27,9 +27,18 @@
 
 /* Keep anchor targets clear of the sticky site header */
 #oc-status,
+#overview,
+#configuration,
+#amenities,
+#connectivity,
+#team,
+#our-team,
+#plans,
 #project-progress,
-#possession-assistance {
-	scroll-margin-top: 100px;
+#location,
+#possession-assistance,
+#contact {
+	scroll-margin-top: 96px;
 }
 
 /* Buttons */
@@ -133,10 +142,259 @@
 	box-sizing: border-box;
 }
 
-/* 1. Production Hero Slide 1 CTA Overlay (zero alteration to original images or carousel CSS) */
-.bh-slide-has-cta {
+/* 1. Updated Hero Slide 1 (OC Application Submitted) */
+.bh-oc-hero-slide {
+	display: flex;
+	height: auto;
+}
+
+.bh-oc-hero-slide__inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	display: flex;
+}
+
+.bh-oc-hero {
+	position: relative;
+	width: 100%;
+	overflow: hidden;
+	background: linear-gradient(125deg, #2b0709 0%, #610d12 45%, #1d1538 100%);
+	color: #ffffff;
+	font-family: 'Poppins', 'Rubik', sans-serif;
+	display: flex;
+	align-items: center;
+	box-sizing: border-box;
+}
+
+.bh-oc-hero--desktop {
+	aspect-ratio: 20 / 9;
+	padding: clamp(24px, 3vw, 56px) clamp(40px, 6vw, 96px);
+}
+
+.bh-oc-hero--mobile {
+	min-height: clamp(540px, 82vh, 760px);
+	height: 100%;
+	align-items: flex-start;
+	padding: 96px 22px 240px;
+}
+
+.bh-oc-hero__bg {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.bh-oc-hero__tower {
+	position: absolute;
+	right: 2%;
+	bottom: 0;
+	height: 100%;
+	width: 52%;
+	object-fit: cover;
+	object-position: center top;
+	opacity: 0.92;
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__tower {
+	right: 0;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 46%;
+	object-fit: cover;
+	object-position: center 15%;
+	opacity: 0.88;
+}
+
+.bh-oc-hero__scrim {
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		90deg,
+		rgba(38, 6, 9, 0.96) 0%,
+		rgba(72, 11, 16, 0.92) 44%,
+		rgba(36, 16, 48, 0.65) 68%,
+		rgba(22, 15, 42, 0.25) 100%
+	);
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__scrim {
+	background: linear-gradient(
+		180deg,
+		rgba(38, 6, 9, 0.96) 0%,
+		rgba(72, 11, 16, 0.92) 56%,
+		rgba(34, 15, 44, 0.62) 78%,
+		rgba(20, 14, 38, 0.18) 100%
+	);
+}
+
+.bh-oc-hero__content {
+	position: relative;
+	z-index: 2;
+	max-width: 660px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: clamp(8px, 0.95vw, 14px);
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__content {
+	max-width: 100%;
+	gap: 11px;
+}
+
+.bh-oc-hero__brand-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+}
+
+.bh-oc-hero__logo-pill {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px 14px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, 0.96);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.bh-oc-hero__logo {
+	display: block;
+	height: clamp(24px, 2.3vw, 34px);
+	width: auto !important;
+}
+
+.bh-oc-hero__rera {
+	display: inline-block;
+	padding: 5px 12px;
+	border-radius: 50px;
+	background: rgba(15, 10, 24, 0.62);
+	border: 1px solid rgba(236, 208, 139, 0.48);
+	color: #f4deb0;
+	font-family: 'Rubik', sans-serif;
+	font-size: clamp(10.5px, 0.8vw, 12px);
+	font-weight: 500;
+	letter-spacing: 0.03em;
+}
+
+.bh-oc-hero__status-pill {
+	display: inline-block;
+	margin-top: 2px;
+	padding: 5px 14px;
+	border-radius: 50px;
+	background: linear-gradient(135deg, #f3d794 0%, #cfa44f 100%);
+	color: #2b090b;
+	font-family: 'Rubik', sans-serif;
+	font-size: clamp(10.5px, 0.85vw, 12.5px);
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.bh-oc-hero__title {
+	margin: 0 !important;
+	font-family: 'Rubik', sans-serif !important;
+	font-size: clamp(24px, 2.75vw, 44px) !important;
+	font-weight: 800 !important;
+	line-height: 1.12 !important;
+	letter-spacing: 0.01em;
+	color: #ffffff !important;
+	text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__title {
+	font-size: clamp(24px, 6.6vw, 32px) !important;
+}
+
+.bh-oc-hero__meta {
+	margin: 0 !important;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	font-family: 'Rubik', sans-serif !important;
+	font-size: clamp(13.5px, 1.15vw, 18px) !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+	color: var(--bh-gold-bright) !important;
+}
+
+.bh-oc-hero__dot {
+	color: rgba(236, 208, 139, 0.65);
+}
+
+.bh-oc-hero__copy {
+	margin: 0 !important;
+	font-family: 'Poppins', sans-serif !important;
+	font-size: clamp(12.5px, 0.98vw, 15.5px) !important;
+	font-weight: 400 !important;
+	line-height: 1.55 !important;
+	color: rgba(255, 255, 255, 0.92) !important;
+}
+
+.bh-oc-hero__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px 14px;
+	margin-top: 4px;
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__actions {
+	width: 100%;
+}
+
+.bh-oc-hero--mobile .bh-oc-hero__actions .bh-hero-cta {
+	flex: 1 1 140px;
+	padding: 11px 16px;
+	font-size: 13px;
+}
+
+/* 1a. Production Hero Image Slide CTA Overlay (for remaining generic slides) */
+.bh-slide-has-cta,
+.bh-rera-host {
 	position: relative !important;
 	margin: 0;
+}
+
+.bh-rera-replace {
+	position: absolute;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 4px;
+	box-sizing: border-box;
+	font-family: 'Poppins', 'Rubik', sans-serif;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.01em;
+	color: #6b0d0d;
+	white-space: nowrap;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.bh-rera-replace--desktop {
+	left: 11.25%;
+	top: 66.65%;
+	width: 26.15%;
+	height: 6.1%;
+	background: linear-gradient(90deg, #cd9a59 0%, #dea963 50%, #dec068 100%);
+	font-size: clamp(6.5px, 0.92vw, 15px);
+}
+
+.bh-rera-replace--mobile {
+	left: 22.8%;
+	top: 26%;
+	width: 56.6%;
+	height: 2.95%;
+	background: linear-gradient(90deg, #d3975b 0%, #dbac66 50%, #e6bb6c 100%);
+	font-size: clamp(7px, 2.25vw, 15px);
 }
 
 .bh-hero-btn-overlay {
@@ -145,7 +403,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: clamp(9px, 0.9vw, 14px);
+	gap: clamp(8px, 0.72vw, 12px);
 	pointer-events: none;
 }
 
@@ -159,47 +417,59 @@
 
 .bh-hero-btn-overlay--desktop {
 	left: 8%;
-	top: 73.5%;
+	top: 79%;
+	transform: none;
+	justify-content: flex-start;
+	flex-wrap: nowrap;
+}
+
+/* Per-slide placements tailored to each of the 4 desktop hero banners */
+/* WhatsApp-Image-2025-11-21-at-1.31.33-PM ("RCC Superstructure & Plaster Finished") */
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-1 {
+	left: 7.6%;
+	top: 80.5%;
 	transform: none;
 	justify-content: flex-start;
 }
 
-/* Per-slide placements tailored to each of the 4 desktop hero banners */
-.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-1 {
-	left: 7.2%;
-	top: 77%;
-}
-
-.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 {
-	left: 5%;
-	top: 79.5%;
-}
-
-.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 .bh-hero-cta--outline {
-	background: rgba(18, 16, 15, 0.72);
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-1 .bh-hero-cta--outline {
+	background: rgba(24, 19, 72, 0.72);
 	border-color: rgba(236, 208, 139, 0.9);
 }
 
+/* Rev-Web-Slider-02 ("A Lifestyle That's Rare To Come") */
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 {
+	left: 4.5%;
+	top: 80%;
+	transform: none;
+	justify-content: flex-start;
+}
+
+.bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-2 .bh-hero-cta--outline {
+	background: rgba(18, 16, 15, 0.75);
+	border-color: rgba(236, 208, 139, 0.9);
+}
+
+/* Web-Slider-03 ("Perfect Home For All Generations") */
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-3 {
-	left: 76.5%;
-	top: 76%;
+	left: 74.9%;
+	top: 77.5%;
 	transform: translateX(-50%);
 	justify-content: center;
-	flex-wrap: nowrap;
 }
 
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-3 .bh-hero-cta--outline,
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-4 .bh-hero-cta--outline {
-	background: rgba(68, 8, 12, 0.65);
-	border-color: rgba(236, 208, 139, 0.9);
+	background: rgba(68, 8, 12, 0.72);
+	border-color: rgba(236, 208, 139, 0.92);
 }
 
+/* Web-Slider-04 ("Full CC Received / 10th Slab Completed") */
 .bh-hero-btn-overlay--desktop.bh-hero-btn-overlay--slide-4 {
 	left: 71.5%;
-	top: 78.5%;
+	top: 79.5%;
 	transform: translateX(-50%);
 	justify-content: center;
-	flex-wrap: nowrap;
 }
 
 .swiper-slide .bh-hero-btn-overlay {
@@ -207,7 +477,7 @@
 	transition: opacity 0.2s ease;
 }
 
-.swiper-slide:not(.swiper-slide-active) .bh-hero-btn-overlay {
+.swiper-slide:not(.swiper-slide-active):not(.swiper-slide-duplicate-active) .bh-hero-btn-overlay {
 	opacity: 0;
 	pointer-events: none;
 }
@@ -224,10 +494,10 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: clamp(9px, 0.8vw, 13px) clamp(16px, 1.5vw, 26px);
+	padding: clamp(8px, 0.65vw, 11px) clamp(15px, 1.3vw, 22px);
 	border-radius: 50px;
 	font-family: 'Rubik', 'Poppins', sans-serif;
-	font-size: clamp(12px, 0.95vw, 15.5px);
+	font-size: clamp(11.5px, 0.85vw, 14px);
 	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none !important;
@@ -962,7 +1232,8 @@
 	}
 
 	.bh-progress-grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 16px;
 	}
 
 	/* The banner image has no room for the buttons at this width, so they move
@@ -993,11 +1264,13 @@
 	}
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
 	.bh-progress-grid {
 		grid-template-columns: 1fr;
 	}
+}
 
+@media (max-width: 600px) {
 	.bh-ekit-title {
 		font-size: 26px !important;
 	}
@@ -1184,5 +1457,314 @@
 
 	.bh-possession-desk-item strong {
 		font-size: 14px;
+	}
+}
+
+/* 8. Lenis Smooth Scroll & Whole-Site GSAP Parallax */
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+	overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+
+.elementor-1233 {
+	overflow-x: clip;
+}
+
+/* Unified Balaji Heights motif background across all non-hero sections */
+body.page-id-1233,
+body.page-id-1233 .aux-main,
+.elementor-1233,
+.elementor-1222 {
+	background-color: #ffffff !important;
+	background-image: url("../../uploads/2024/05/BG_Pattern-1-scaled.jpg") !important;
+	background-repeat: repeat !important;
+	background-position: center top !important;
+	background-size: 100% auto !important;
+}
+
+.elementor-1233 .elementor-element.elementor-element-7df5fdca,
+.elementor-1233 .elementor-element.elementor-element-c1df7c7,
+.elementor-1233 .elementor-element.elementor-element-9e1b639,
+.elementor-1233 .elementor-element.elementor-element-a5d0c58,
+.elementor-1233 .elementor-element.elementor-element-62a32d1,
+.elementor-1233 .elementor-element.elementor-element-5e6dfae,
+.elementor-1233 .elementor-element.elementor-element-dae6215,
+.elementor-1233 .elementor-element.elementor-element-5e65d7c,
+.elementor-1233 .elementor-element.elementor-element-04924db,
+.bh-possession-band,
+.elementor-1222 .elementor-element.elementor-element-c8691a0 {
+	background-color: #ffffff !important;
+	background-image: url("../../uploads/2024/05/BG_Pattern-1-scaled.jpg") !important;
+	background-repeat: repeat !important;
+	background-position: center top !important;
+	background-size: 100% auto !important;
+}
+
+.bh-oc-band,
+.elementor-1233 .elementor-element.elementor-element-61017a21,
+.elementor-1233 .elementor-element.elementor-element-7970ba8,
+.elementor-1233 .elementor-element.elementor-element-9bef100,
+.elementor-1233 .elementor-element.elementor-element-e82611d,
+.bh-progress-band,
+.elementor-1233 .elementor-element.elementor-element-becb147 {
+	background-color: #f7f1e3 !important;
+	background-image: url("../../uploads/2024/05/BG_Pattern-1-scaled.jpg") !important;
+	background-repeat: repeat !important;
+	background-position: center top !important;
+	background-size: 100% auto !important;
+	background-blend-mode: multiply !important;
+}
+
+@media (max-width: 767px) {
+	body.page-id-1233,
+	body.page-id-1233 .aux-main,
+	.elementor-1233,
+	.elementor-1222,
+	.elementor-1233 .elementor-element.elementor-element-7df5fdca,
+	.elementor-1233 .elementor-element.elementor-element-c1df7c7,
+	.elementor-1233 .elementor-element.elementor-element-9e1b639,
+	.elementor-1233 .elementor-element.elementor-element-a5d0c58,
+	.elementor-1233 .elementor-element.elementor-element-62a32d1,
+	.elementor-1233 .elementor-element.elementor-element-5e6dfae,
+	.elementor-1233 .elementor-element.elementor-element-dae6215,
+	.elementor-1233 .elementor-element.elementor-element-5e65d7c,
+	.elementor-1233 .elementor-element.elementor-element-04924db,
+	.bh-possession-band,
+	.elementor-1222 .elementor-element.elementor-element-c8691a0,
+	.bh-oc-band,
+	.elementor-1233 .elementor-element.elementor-element-61017a21,
+	.elementor-1233 .elementor-element.elementor-element-7970ba8,
+	.elementor-1233 .elementor-element.elementor-element-9bef100,
+	.elementor-1233 .elementor-element.elementor-element-e82611d,
+	.bh-progress-band,
+	.elementor-1233 .elementor-element.elementor-element-becb147 {
+		background-size: 760px auto !important;
+	}
+}
+
+.elementor-1233 .elementor-element.elementor-element-1b05ca9a > .elementor-widget-container {
+	background-image: url("../../uploads/2024/05/Elevation-01-Compress-1.png") !important;
+}
+
+.elementor-1233 .elementor-element.elementor-element-4a251d16 > .elementor-background-overlay {
+	background-image: url("../../uploads/2024/05/FirstFloor_Amenities_01_Compress-1.png") !important;
+}
+
+.bh-parallax-media-wrap {
+	overflow: hidden;
+}
+
+.bh-oc-hero__tower,
+.bh-oc-hero__content,
+.bh-progress-card__media,
+.bh-parallax-target {
+	will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bh-oc-hero__tower,
+	.bh-oc-hero__content,
+	.bh-progress-card__media,
+	.bh-parallax-target {
+		will-change: auto;
+		transform: none !important;
+	}
+}
+
+/* 9. Cross-Device Responsiveness Fixes (Header, Tablet Hero, Carousels, Contact, Footer & Corner Widgets) */
+
+/* Header: keep logo + menu/hamburger single-row across all tablet & laptop widths */
+@media (min-width: 768px) {
+	.elementor-1204 .elementor-element.elementor-element-a109a3b {
+		--justify-content: space-between;
+		--gap: 0px 16px;
+		flex-wrap: nowrap !important;
+		padding-left: 24px !important;
+		padding-right: 24px !important;
+	}
+
+	.elementor-1204 .elementor-element.elementor-element-e24dc27 {
+		--width: auto !important;
+		width: auto !important;
+		flex: 0 0 auto !important;
+		max-width: 165px;
+	}
+
+	.elementor-1204 .elementor-element.elementor-element-2bb5b2d {
+		--width: auto !important;
+		width: auto !important;
+		flex: 1 1 auto !important;
+		--align-items: flex-end;
+		align-items: flex-end;
+	}
+
+	/* Show the full-width landscape hero carousel cleanly on tablets (768px-1024px) as well as desktop */
+	.elementor-1233 .elementor-element.elementor-element-28b88fc8 {
+		display: block !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-7acf6017 {
+		display: none !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+	.elementor-1233 .elementor-element.elementor-element-28b88fc8 {
+		margin-top: 82px;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-1b05ca9a {
+		--spacer-size: 460px;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-1b05ca9a > .elementor-widget-container {
+		margin: 0 -24px 0 0;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-5543c550 > .elementor-element-populated {
+		margin: 36px 0;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-5ff57d1 > .elementor-element-populated {
+		margin: 0 20px !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+	.elementor-1204 .elementor-element.elementor-element-e24dc27 {
+		max-width: 128px;
+	}
+
+	.elementor-1204 .elementor-element.elementor-element-0708c1c .aux-menu-depth-0 > .aux-item-content {
+		font-size: 13px !important;
+		padding-left: 9px !important;
+		padding-right: 9px !important;
+		white-space: nowrap !important;
+	}
+
+	/* Keep footer action pills single-line & social icons centered in one row on tablets */
+	.elementor-1222 .elementor-element.elementor-element-7f33482 .elementor-button,
+	.elementor-1222 .elementor-element.elementor-element-9f89192 .elementor-button {
+		white-space: nowrap !important;
+		font-size: 13.5px !important;
+		padding: 12px 16px !important;
+	}
+
+	.elementor-1222 .elementor-element.elementor-element-9248034 {
+		--grid-column-gap: 8px !important;
+	}
+
+	.elementor-1222 .elementor-element.elementor-element-9248034 .elementor-social-icons-wrapper {
+		display: flex !important;
+		flex-wrap: nowrap !important;
+		justify-content: center !important;
+		gap: 8px !important;
+	}
+
+	.elementor-1222 .elementor-element.elementor-element-9248034 .elementor-grid-item {
+		width: auto !important;
+		margin: 0 !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 960px) {
+	.elementor-1222 .elementor-element.elementor-element-7f33482 .elementor-button,
+	.elementor-1222 .elementor-element.elementor-element-9f89192 .elementor-button {
+		font-size: 12px !important;
+		padding: 10px 11px !important;
+	}
+}
+
+/* Prevent horizontal slide slivers & align Team cards uniformly */
+.elementor-1233 .elementor-widget-image-carousel .elementor-image-carousel-wrapper.swiper,
+.elementor-1233 .elementor-element.elementor-element-6ec6138 .elementor-image-carousel-wrapper.swiper {
+	overflow: hidden !important;
+}
+
+.elementor-1233 .elementor-element.elementor-element-5e65d7c .elementor-column > .elementor-widget-wrap {
+	justify-content: flex-start !important;
+}
+
+/* Crisp white contact links over dark photo background */
+.elementor-1233 .elementor-element.elementor-element-49af0ad7 a,
+.elementor-1233 .elementor-element.elementor-element-603bc6b a,
+.elementor-1233 .elementor-element.elementor-element-40eee0b a {
+	color: #ffffff !important;
+}
+
+/* Keep footer bottom row clear of fixed WhatsApp & scroll-to-top corner buttons */
+.elementor-1222 .elementor-element.elementor-element-c8691a0 {
+	padding-bottom: 76px !important;
+}
+
+@media (max-width: 767px) {
+	#oc-status,
+	#overview,
+	#configuration,
+	#amenities,
+	#connectivity,
+	#team,
+	#our-team,
+	#plans,
+	#project-progress,
+	#location,
+	#possession-assistance,
+	#contact {
+		scroll-margin-top: 74px;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-7acf6017 {
+		margin-top: 60px !important;
+		margin-bottom: 0 !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-7acf6017 > .elementor-container {
+		min-height: 0 !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-4a251d16 {
+		padding: 36px 18px 48px !important;
+	}
+
+	.elementor-1233 .elementor-element.elementor-element-2b9c4899 > .elementor-element-populated {
+		margin-top: 28px !important;
+		padding: 28px 22px 24px !important;
+	}
+
+	.aux-goto-top-btn {
+		right: 12px !important;
+		bottom: 14px !important;
+	}
+
+	.aux-goto-top-btn .aux-arrow-nav.aux-outline {
+		width: 34px !important;
+		height: 34px !important;
+	}
+
+	.ht-ctc-chat {
+		left: 12px !important;
+		bottom: 14px !important;
+	}
+}
+
+@media (max-width: 600px) {
+	.elementor-1233 .ekit-heading--subtitle,
+	.bh-ekit-sub {
+		font-size: 13px !important;
+		letter-spacing: 0.045em !important;
+		padding: 0 12px;
+		box-sizing: border-box;
 	}
 }

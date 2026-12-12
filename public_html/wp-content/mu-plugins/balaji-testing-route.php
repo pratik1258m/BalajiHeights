@@ -127,6 +127,71 @@ add_action(
 );
 
 /**
+ * Replace outdated SEO/social share metadata ("Shree Uma Heights" description and
+ * old "RCC SUPERSTRUCTURE" og:image) when rendering updates.
+ */
+function balaji_get_updated_meta_desc() {
+	return 'Balaji Heights, Borivali East — Spacious 1 & 2 BHK residences. OC application submitted; ready-to-move-in homes coming soon. Enquire now for pricing and possession updates.';
+}
+
+function balaji_get_updated_share_image_url() {
+	return content_url( 'uploads/2024/05/Elevation-01-Compress-1.png' );
+}
+
+add_filter(
+	'wpseo_metadesc',
+	function ( $desc ) {
+		return balaji_should_render_updates() ? balaji_get_updated_meta_desc() : $desc;
+	},
+	99
+);
+
+add_filter(
+	'wpseo_opengraph_desc',
+	function ( $desc ) {
+		return balaji_should_render_updates() ? balaji_get_updated_meta_desc() : $desc;
+	},
+	99
+);
+
+add_filter(
+	'wpseo_opengraph_image',
+	function ( $image_url ) {
+		return balaji_should_render_updates() ? balaji_get_updated_share_image_url() : $image_url;
+	},
+	99
+);
+
+add_filter(
+	'wpseo_schema_graph',
+	function ( $graph ) {
+		if ( ! balaji_should_render_updates() || ! is_array( $graph ) ) {
+			return $graph;
+		}
+
+		$new_desc = balaji_get_updated_meta_desc();
+		$new_img  = balaji_get_updated_share_image_url();
+
+		foreach ( $graph as &$piece ) {
+			if ( ! is_array( $piece ) || empty( $piece['@type'] ) ) {
+				continue;
+			}
+			if ( 'WebPage' === $piece['@type'] ) {
+				$piece['description']  = $new_desc;
+				$piece['thumbnailUrl'] = $new_img;
+			} elseif ( 'ImageObject' === $piece['@type'] && isset( $piece['@id'] ) && false !== strpos( (string) $piece['@id'], '#primaryimage' ) ) {
+				$piece['url']        = $new_img;
+				$piece['contentUrl'] = $new_img;
+			}
+		}
+		unset( $piece );
+
+		return $graph;
+	},
+	99
+);
+
+/**
  * Enqueue dedicated styles and scripts for the updated sections.
  */
 add_action(
@@ -139,8 +204,11 @@ add_action(
 		$base_dir = __DIR__ . '/balaji-testing';
 		$base_url = content_url( 'mu-plugins/balaji-testing' );
 
-		$css_path = $base_dir . '/testing.css';
-		$js_path  = $base_dir . '/testing.js';
+		$css_path  = $base_dir . '/testing.css';
+		$js_path   = $base_dir . '/testing.js';
+		$gsap_path = $base_dir . '/vendor/gsap.min.js';
+		$st_path   = $base_dir . '/vendor/ScrollTrigger.min.js';
+		$len_path  = $base_dir . '/vendor/lenis.min.js';
 
 		wp_enqueue_style(
 			'balaji-testing-updates',
@@ -150,9 +218,33 @@ add_action(
 		);
 
 		wp_enqueue_script(
+			'balaji-gsap',
+			$base_url . '/vendor/gsap.min.js',
+			array(),
+			file_exists( $gsap_path ) ? (string) filemtime( $gsap_path ) : '3.12.5',
+			true
+		);
+
+		wp_enqueue_script(
+			'balaji-gsap-scrolltrigger',
+			$base_url . '/vendor/ScrollTrigger.min.js',
+			array( 'balaji-gsap' ),
+			file_exists( $st_path ) ? (string) filemtime( $st_path ) : '3.12.5',
+			true
+		);
+
+		wp_enqueue_script(
+			'balaji-lenis',
+			$base_url . '/vendor/lenis.min.js',
+			array(),
+			file_exists( $len_path ) ? (string) filemtime( $len_path ) : '1.1.18',
+			true
+		);
+
+		wp_enqueue_script(
 			'balaji-testing-updates',
 			$base_url . '/testing.js',
-			array(),
+			array( 'balaji-gsap', 'balaji-gsap-scrolltrigger', 'balaji-lenis' ),
 			file_exists( $js_path ) ? (string) filemtime( $js_path ) : '1.0.0',
 			true
 		);

@@ -94,7 +94,74 @@ function balaji_get_progress_media_items() {
 }
 
 /**
- * 1. Hero Slide Buttons Overlay (positioned per slide to match each artwork cleanly)
+ * 1. Fallback Hero Slide (used when inserting a hero banner if not already in DOM)
+ */
+function balaji_render_plain_hero_slide_html( $image_url, $alt = 'Balaji Heights - 1 & 2 BHK Apartments', $extra_class = 'bh-hero-plain-slide' ) {
+	$slide_classes = trim( 'swiper-slide ' . $extra_class );
+	ob_start();
+	?>
+	<div class="<?php echo esc_attr( $slide_classes ); ?>" role="group" aria-roledescription="slide" aria-label="1">
+		<figure class="swiper-slide-inner">
+			<img decoding="async" fetchpriority="high" class="swiper-slide-image" src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $alt ); ?>" />
+		</figure>
+	</div>
+	<?php
+	return trim( (string) ob_get_clean() );
+}
+
+/**
+ * 1a. OC Application Submitted Hero Slide (kept available if promoted/restored later)
+ */
+function balaji_render_oc_hero_slide_html( $variant = 'desktop' ) {
+	$logo_url      = esc_url( content_url( 'uploads/2020/05/Balaji-Heights-Eng-Logo-1536x391.png' ) );
+	$elevation_url = esc_url( content_url( 'uploads/2024/05/Elevation-01-Compress-1.png' ) );
+	$is_mobile     = ( 'mobile' === $variant );
+	$slide_cls     = 'bh-oc-hero bh-oc-hero--' . ( $is_mobile ? 'mobile' : 'desktop' );
+	ob_start();
+	?>
+	<div class="swiper-slide bh-oc-hero-slide" role="group" aria-roledescription="slide" aria-label="2">
+		<figure class="swiper-slide-inner bh-oc-hero-slide__inner">
+			<div class="<?php echo esc_attr( $slide_cls ); ?>">
+				<div class="bh-oc-hero__bg" aria-hidden="true">
+					<img src="<?php echo $elevation_url; ?>" alt="" class="bh-oc-hero__tower" />
+					<div class="bh-oc-hero__scrim"></div>
+				</div>
+				<div class="bh-oc-hero__content">
+					<div class="bh-oc-hero__brand-row">
+						<span class="bh-oc-hero__logo-pill">
+							<img src="<?php echo $logo_url; ?>" alt="Balaji Heights" class="bh-oc-hero__logo" />
+						</span>
+						<span class="bh-oc-hero__rera">MahaRERA: P51800055537</span>
+					</div>
+					<span class="bh-oc-hero__status-pill">OC Application Submitted</span>
+					<h2 class="bh-oc-hero__title">YOUR DREAM HOME IS ALMOST READY.</h2>
+					<p class="bh-oc-hero__meta">
+						<span>Balaji Heights, Borivali East</span>
+						<span class="bh-oc-hero__dot" aria-hidden="true">&bull;</span>
+						<span>Spacious 1 &amp; 2 BHK Residences</span>
+					</p>
+					<p class="bh-oc-hero__copy">
+						Ready-to-move-in homes coming soon.<br />
+						Final opportunities available. Enquire now for pricing and possession updates.
+					</p>
+					<div class="bh-oc-hero__actions">
+						<a href="#brave_open_popup_1550" class="bh-hero-cta bh-hero-cta--primary" data-bh-enquiry="Get Latest Price - Main Banner">
+							Get Latest Price
+						</a>
+						<a href="#brave_open_popup_1550" class="bh-hero-cta bh-hero-cta--outline" data-bh-enquiry="Book a Site Visit - Main Banner">
+							Book a Site Visit
+						</a>
+					</div>
+				</div>
+			</div>
+		</figure>
+	</div>
+	<?php
+	return (string) ob_get_clean();
+}
+
+/**
+ * 1a. Hero Slide Buttons Overlay (positioned per slide on remaining generic image slides)
  */
 function balaji_render_hero_buttons_overlay_html( $variant = 'desktop', $slide_num = 1 ) {
 	$classes = sprintf(
@@ -117,6 +184,14 @@ function balaji_render_hero_buttons_overlay_html( $variant = 'desktop', $slide_n
 }
 
 /**
+ * 1a-bis. Replacement gold banner covering the outdated RERA date text on WhatsApp hero creatives.
+ */
+function balaji_render_rera_replacement_badge_html( $variant = 'desktop' ) {
+	$cls = sprintf( 'bh-rera-replace bh-rera-replace--%s', esc_attr( $variant ) );
+	return '<span class="' . $cls . '">OC Application Submitted &bull; Enquire Now</span>';
+}
+
+/**
  * 1b. Short OC Update Strip right below the hero banner (#oc-status)
  */
 function balaji_render_oc_strip_and_modal_html() {
@@ -130,15 +205,8 @@ function balaji_render_oc_strip_and_modal_html() {
 			<div class="bh-oc-band__copy">
 				<div class="bh-oc-band__top">
 					<span class="bh-oc-band__tag">OC Application Submitted</span>
-					<h2 id="bh-oc-heading" class="bh-oc-band__title">YOUR DREAM HOME IS ALMOST READY.</h2>
+					<h2 id="bh-oc-heading" class="bh-oc-band__title">Occupation Certificate (OC) Update</h2>
 				</div>
-				<p class="bh-oc-band__sub">
-					<span class="bh-oc-band__meta">Balaji Heights, Borivali East</span>
-					<span class="bh-oc-band__meta bh-oc-band__meta--sep">Spacious 1 &amp; 2 BHK Residences</span>
-				</p>
-				<p class="bh-oc-band__text">
-					Ready-to-move-in homes coming soon. Final opportunities available. Enquire now for pricing and possession updates.
-				</p>
 				<p class="bh-oc-band__text">
 					Balaji Heights has applied for the Occupation Certificate (OC). The application is currently under process.
 					We look forward to welcoming you to your dream home soon. For the latest OC and possession updates, please contact our team.
@@ -381,18 +449,19 @@ function balaji_render_contact_channels_html() {
 }
 
 /**
- * Keep ALL production Hero Carousel images untouched, and overlay
- * "Get Latest Price" & "Book a Site Visit" ONLY on Slide 1 so they hide
- * whenever the carousel changes to other slides.
+ * Order the hero carousel so the requested primary hero banner displays 1st,
+ * remove the custom OC Application Submitted hero slide, keep specified plain slides
+ * without CTA overlays, and add CTA overlays to the remaining desktop slides.
  */
-function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $section_id, $variant, $drop_images = array() ) {
+function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $section_id, $variant, $drop_images = array(), $first_image = '', $first_fallback_url = '', $first_has_cta = false, $plain_images = array() ) {
 	$section = $xpath->query( '//*[@data-id="' . $section_id . '"]' )->item( 0 );
 	if ( ! $section ) {
 		return null;
 	}
 
-	// Remove outdated slides (for example the old "FULL CC RECEIVED" banner)
-	// before Swiper starts, so the dots match the remaining slides.
+	$wrapper = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-wrapper ")]', $section )->item( 0 );
+
+	// Remove outdated slides if specified before reordering so pagination matches.
 	if ( ! empty( $drop_images ) ) {
 		$slides = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-slide ")]', $section );
 		$remove = array();
@@ -413,20 +482,124 @@ function balaji_update_hero_carousel( DOMDocument $doc, DOMXPath $xpath, $sectio
 		}
 	}
 
-	$slides_remaining = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-slide ")]', $section );
-	$slide_index      = 0;
+	if ( $wrapper ) {
+		$first_slide = null;
+
+		// Locate the requested 1st hero image slide if it already exists in the carousel.
+		if ( '' !== $first_image ) {
+			$slides = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-slide ")]', $wrapper );
+			foreach ( $slides as $slide ) {
+				$img      = $xpath->query( './/img[contains(@class, "swiper-slide-image")]', $slide )->item( 0 );
+				$haystack = $img ? ( $img->getAttribute( 'src' ) . ' ' . $img->getAttribute( 'alt' ) ) : '';
+				if ( false !== stripos( $haystack, $first_image ) ) {
+					$first_slide = $slide;
+					break;
+				}
+			}
+		}
+
+		if ( $first_slide ) {
+			if ( ! $first_has_cta ) {
+				$cls = (string) $first_slide->getAttribute( 'class' );
+				if ( false === strpos( $cls, 'bh-hero-plain-slide' ) ) {
+					$first_slide->setAttribute( 'class', trim( $cls . ' bh-hero-plain-slide' ) );
+				}
+			}
+			$img = $xpath->query( './/img[contains(@class, "swiper-slide-image")]', $first_slide )->item( 0 );
+			if ( $img ) {
+				$img->setAttribute( 'loading', 'eager' );
+				$img->setAttribute( 'fetchpriority', 'high' );
+			}
+			if ( $first_slide->parentNode ) {
+				$first_slide->parentNode->removeChild( $first_slide );
+			}
+			if ( $wrapper->firstChild ) {
+				$wrapper->insertBefore( $first_slide, $wrapper->firstChild );
+			} else {
+				$wrapper->appendChild( $first_slide );
+			}
+		} elseif ( '' !== $first_fallback_url ) {
+			$extra_cls  = $first_has_cta ? 'bh-hero-primary-slide' : 'bh-hero-plain-slide';
+			$first_frag = balaji_import_html(
+				$doc,
+				balaji_render_plain_hero_slide_html( $first_fallback_url, 'Balaji Heights - 1 & 2 BHK Apartments', $extra_cls )
+			);
+			if ( $wrapper->firstChild ) {
+				$wrapper->insertBefore( $first_frag, $wrapper->firstChild );
+			} else {
+				$wrapper->appendChild( $first_frag );
+			}
+		}
+
+		// Mark any slides that should remain plain without CTA button overlays.
+		if ( ! empty( $plain_images ) ) {
+			$slides = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-slide ")]', $wrapper );
+			foreach ( $slides as $slide ) {
+				$img      = $xpath->query( './/img[contains(@class, "swiper-slide-image")]', $slide )->item( 0 );
+				$haystack = $img ? ( $img->getAttribute( 'src' ) . ' ' . $img->getAttribute( 'alt' ) ) : '';
+				foreach ( $plain_images as $needle ) {
+					if ( '' !== $needle && false !== stripos( $haystack, $needle ) ) {
+						$cls = (string) $slide->getAttribute( 'class' );
+						if ( false === strpos( $cls, 'bh-hero-plain-slide' ) ) {
+							$slide->setAttribute( 'class', trim( $cls . ' bh-hero-plain-slide' ) );
+						}
+						break;
+					}
+				}
+			}
+		}
+	}
+
+	$slides_remaining  = $xpath->query( './/*[contains(concat(" ", @class, " "), " swiper-slide ")]', $section );
+	$total_slides      = $slides_remaining ? $slides_remaining->length : 0;
+	$slide_index       = 0;
+	$generic_overlay_n = 1;
 	foreach ( $slides_remaining as $slide ) {
 		$slide_index++;
-		$inner = $xpath->query( './/figure[contains(@class, "swiper-slide-inner")]', $slide )->item( 0 );
+		if ( $total_slides > 0 ) {
+			$slide->setAttribute( 'aria-label', $slide_index . ' of ' . $total_slides );
+		}
+
+		$inner   = $xpath->query( './/figure[contains(@class, "swiper-slide-inner")]', $slide )->item( 0 );
+		$img     = $xpath->query( './/img[contains(@class, "swiper-slide-image")]', $slide )->item( 0 );
+		$img_src = $img ? (string) $img->getAttribute( 'src' ) : '';
+
+		// Replace the baked-in RERA date strip with current dateless OC status copy.
+		if ( $inner && ( false !== stripos( $img_src, 'WhatsApp-Image-2025-11-21-at-1.31.33-PM' ) || false !== stripos( $img_src, 'WhatsApp-Image-2025-11-21-at-1.31.17-PM' ) ) ) {
+			$inner_cls = (string) $inner->getAttribute( 'class' );
+			if ( false === strpos( $inner_cls, 'bh-rera-host' ) ) {
+				$inner->setAttribute( 'class', trim( $inner_cls . ' bh-rera-host' ) );
+			}
+			$inner->appendChild( balaji_import_html( $doc, balaji_render_rera_replacement_badge_html( $variant ) ) );
+		}
+
+		// Plain slides and the custom OC hero slide do not receive overlay buttons.
+		$slide_cls = (string) $slide->getAttribute( 'class' );
+		if ( false !== strpos( $slide_cls, 'bh-oc-hero-slide' ) || false !== strpos( $slide_cls, 'bh-hero-plain-slide' ) ) {
+			continue;
+		}
+
 		if ( ! $inner ) {
 			continue;
 		}
-		if ( 'mobile' === $variant && $slide_index > 1 ) {
+		if ( 'mobile' === $variant ) {
 			continue;
 		}
+
+		if ( false !== stripos( $img_src, 'Web-Slider-04' ) ) {
+			$overlay_pos = 4;
+		} elseif ( false !== stripos( $img_src, 'Web-Slider-03' ) ) {
+			$overlay_pos = 3;
+		} elseif ( false !== stripos( $img_src, 'WhatsApp-Image-2025-11-21-at-1.31.33-PM' ) ) {
+			$overlay_pos = 1;
+		} else {
+			$generic_overlay_n++;
+			$overlay_pos = $generic_overlay_n;
+		}
+
 		$cls = (string) $inner->getAttribute( 'class' );
 		$inner->setAttribute( 'class', trim( $cls . ' bh-slide-has-cta' ) );
-		$inner->appendChild( balaji_import_html( $doc, balaji_render_hero_buttons_overlay_html( $variant, $slide_index ) ) );
+		$inner->appendChild( balaji_import_html( $doc, balaji_render_hero_buttons_overlay_html( $variant, $overlay_pos ) ) );
 	}
 
 	return $section;
@@ -448,10 +621,31 @@ function balaji_transform_homepage_html( $html ) {
 
 	$xpath = new DOMXPath( $doc );
 
-	// 1. Keep all 4 original production slides intact in desktop (28b88fc8) & mobile (7acf6017) carousels,
-	//    overlaying CTA buttons cleanly onto each desktop slide (and mobile Slide 1).
-	balaji_update_hero_carousel( $doc, $xpath, '28b88fc8', 'desktop' );
-	$hero_mobile = balaji_update_hero_carousel( $doc, $xpath, '7acf6017', 'mobile' );
+	// 1. Display the red "FULL CC RECEIVED" banner (Web-Slider-04) 1st on desktop with CTA buttons,
+	//    remove the custom "OC Application Submitted" hero slide, and add properly positioned
+	//    CTA buttons on all 4 desktop hero banners (including WhatsApp-Image-2025-11-21-at-1.31.33-PM).
+	balaji_update_hero_carousel(
+		$doc,
+		$xpath,
+		'28b88fc8',
+		'desktop',
+		array(),
+		'Web-Slider-04',
+		content_url( 'uploads/2024/12/Web-Slider-04-scaled.jpg' ),
+		true,
+		array()
+	);
+	$hero_mobile = balaji_update_hero_carousel(
+		$doc,
+		$xpath,
+		'7acf6017',
+		'mobile',
+		array(),
+		'WhatsApp-Image-2025-11-21-at-1.31.17-PM',
+		content_url( 'uploads/2025/11/WhatsApp-Image-2025-11-21-at-1.31.17-PM.jpeg' ),
+		false,
+		array( 'WhatsApp-Image-2025-11-21-at-1.31.17-PM' )
+	);
 
 	// Insert OC Update Strip + Modal right after the mobile hero section.
 	$anchor_after_hero = $hero_mobile ? $hero_mobile : $xpath->query( '//*[@data-id="28b88fc8"]' )->item( 0 );
